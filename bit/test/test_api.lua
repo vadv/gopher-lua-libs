@@ -4,6 +4,11 @@ local assert = require 'assert'
 function TestAnd(t)
     local tests = {
         {
+            input1 = 4294967295,
+            input2 = 2147483648,
+            expected = 2147483648,
+        },
+        {
             input1 = -3,
             input2 = 23,
             expected = nil,

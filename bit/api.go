@@ -52,7 +52,7 @@ func Bitwise(kind op) lua.LGFunction {
 
 // Not implements bitwise not.
 func Not(l *lua.LState) int {
-	val, err := intToU32(l.CheckInt(1))
+	val, err := intToU32(l.CheckInt64(1))
 	if err != nil {
 		l.Push(lua.LNil)
 		l.Push(lua.LString(err.Error()))
@@ -63,18 +63,18 @@ func Not(l *lua.LState) int {
 }
 
 func prepareParams(l *lua.LState) (val1, val2 uint32, err error) {
-	val1, err = intToU32(l.CheckInt(1))
+	val1, err = intToU32(l.CheckInt64(1))
 	if err != nil {
 		return 0, 0, err
 	}
-	val2, err = intToU32(l.CheckInt(2))
+	val2, err = intToU32(l.CheckInt64(2))
 	if err != nil {
 		return 0, 0, err
 	}
 	return
 }
 
-func intToU32(i int) (uint32, error) {
+func intToU32(i int64) (uint32, error) {
 	if i < 0 {
 		return 0, fmt.Errorf("cannot convert negative int %d to uint32", i)
 	}
